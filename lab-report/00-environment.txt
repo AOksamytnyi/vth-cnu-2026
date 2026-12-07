@@ -1,0 +1,22 @@
+$ git --version && java -version && node -v && npm -v && curl -V && make --version && fd --version && rg --version
+git version 2.50.1 (Apple Git-155)
+openjdk version "25.0.2" 2026-01-20
+OpenJDK Runtime Environment (build 25.0.2+10-69)
+OpenJDK 64-Bit Server VM (build 25.0.2+10-69, mixed mode, sharing)
+v22.14.0
+10.9.2
+curl 8.7.1 (x86_64-apple-darwin25.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.68.1
+GNU Make 3.81
+(eval):2: command not found: fd
+ripgrep 14.1.1 (rev 6634fc3b5b)
+
+$ docker compose ps
+NAME           STATUS                    PORTS
+analytics-db   Up 10 minutes (healthy)   0.0.0.0:5435->5432/tcp, [::]:5435->5432/tcp
+roster-db      Up 9 minutes (healthy)    0.0.0.0:5436->5432/tcp, [::]:5436->5432/tcp
+
+$ grep "Startup completed" (service logs)
+15:12:53.357 [main] INFO  io.micronaut.runtime.Micronaut - Startup completed in 6294ms. Server Running: http://localhost:8082
+15:21:14.229 [main] INFO  io.micronaut.runtime.Micronaut - Startup completed in 4893ms. Server Running: http://localhost:8081
+15:21:14.598 [main] INFO  io.micronaut.runtime.Micronaut - Startup completed in 4013ms. Server Running: http://localhost:8080
+  ➜  Local:   http://localhost:3000/

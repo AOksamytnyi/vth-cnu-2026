@@ -1,0 +1,21 @@
+### 4.1 POST agent into LOCKED roster (slot 5 / p-005)
+HTTP/1.1 400 Bad Request
+date: Tue, 24 Nov 2026 13:14:41 GMT
+content-type: application/json
+content-length: 88
+
+{"code":"ROSTER_NOT_IN_DRAFT","message":"Cannot add agent when roster status is LOCKED"}
+### 4.2 DELETE agent from LOCKED roster
+HTTP/1.1 400 Bad Request
+date: Tue, 24 Nov 2026 13:14:41 GMT
+content-type: application/json
+content-length: 91
+
+{"code":"ROSTER_NOT_IN_DRAFT","message":"Cannot remove agent when roster status is LOCKED"}
+### 4.3 POST /picks (URL from the lab text)
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+date: Tue, 24 Nov 2026 13:14:41 GMT
+content-length: 154
+
+{"_links":{"self":[{"href":"/api/v1/rosters/r-101/picks","templated":false}]},"_embedded":{"errors":[{"message":"Page Not Found"}]},"message":"Not Found"}

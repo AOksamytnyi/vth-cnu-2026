@@ -1,0 +1,6 @@
+HTTP/1.1 200 OK
+date: Tue, 24 Nov 2026 13:14:41 GMT
+content-type: application/json
+content-length: 786
+
+{"id":"r-101","captainId":"p-001","mapName":"Ascent","status":"LOCKED","members":[{"slot":1,"playerId":"p-001","playerTag":"ProGamer#EUW","agentKey":"jett","roleType":"CAPTAIN"},{"slot":2,"playerId":"p-002","playerTag":"Tactician#UA","agentKey":"omen","roleType":"PLAYER"},{"slot":3,"playerId":"p-003","playerTag":"DuelistKing#NA","agentKey":"sage","roleType":"PLAYER"},{"slot":4,"playerId":"p-004","playerTag":"SentinelMaster#KR","agentKey":"sova","roleType":"PLAYER"},{"slot":5,"playerId":"p-005","playerTag":"SmokesGod#BR","agentKey":"killjoy","roleType":"PLAYER"}],"_links":{"submit_match":{"href":"http://localhost:8081/api/v1/matches/submit","method":"POST"},"unlock":{"href":"/api/v1/rosters/r-101/unlock","method":"POST"},"self":{"href":"/api/v1/rosters/r-101","method":"GET"}}}

@@ -1,0 +1,6 @@
+HTTP/1.1 200 OK
+date: Tue, 24 Nov 2026 13:14:23 GMT
+content-type: application/json
+content-length: 1262
+
+{"id":"r-101","captainId":"p-001","mapName":"Ascent","status":"DRAFT","members":[{"slot":1,"playerId":"p-001","playerTag":"ProGamer#EUW","agentKey":"jett","roleType":"CAPTAIN"},{"slot":2,"playerId":"p-002","playerTag":"Tactician#UA","agentKey":"omen","roleType":"PLAYER"},{"slot":3,"playerId":"p-003","playerTag":"DuelistKing#NA","agentKey":"sage","roleType":"PLAYER"},{"slot":4,"playerId":"p-004","playerTag":"SentinelMaster#KR","agentKey":"sova","roleType":"PLAYER"},{"slot":5,"playerId":"p-005","playerTag":"SmokesGod#BR","agentKey":"killjoy","roleType":"PLAYER"}],"_links":{"remove_agent_jett":{"href":"/api/v1/rosters/r-101/agents/jett","method":"DELETE"},"add_agent":{"href":"/api/v1/rosters/r-101/agents","method":"POST"},"transfer_captain":{"href":"/api/v1/rosters/r-101/captain","method":"PUT"},"remove_agent_sage":{"href":"/api/v1/rosters/r-101/agents/sage","method":"DELETE"},"self":{"href":"/api/v1/rosters/r-101","method":"GET"},"lock_in":{"href":"/api/v1/rosters/r-101/lock","method":"POST"},"remove_agent_sova":{"href":"/api/v1/rosters/r-101/agents/sova","method":"DELETE"},"remove_agent_killjoy":{"href":"/api/v1/rosters/r-101/agents/killjoy","method":"DELETE"},"remove_agent_omen":{"href":"/api/v1/rosters/r-101/agents/omen","method":"DELETE"}}}

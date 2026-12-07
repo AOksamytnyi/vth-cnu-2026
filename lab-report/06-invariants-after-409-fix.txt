@@ -1,0 +1,38 @@
+### AFTER FIX 4.1 POST agent into LOCKED roster
+HTTP/1.1 409 Conflict
+date: Tue, 24 Nov 2026 13:21:25 GMT
+content-type: application/json
+content-length: 88
+
+{"code":"ROSTER_NOT_IN_DRAFT","message":"Cannot add agent when roster status is LOCKED"}
+### AFTER FIX 4.2 DELETE agent from LOCKED roster
+HTTP/1.1 409 Conflict
+date: Tue, 24 Nov 2026 13:21:25 GMT
+content-type: application/json
+content-length: 91
+
+{"code":"ROSTER_NOT_IN_DRAFT","message":"Cannot remove agent when roster status is LOCKED"}
+### AFTER FIX 4.4 unlock
+HTTP/1.1 204 No Content
+date: Tue, 24 Nov 2026 13:21:25 GMT
+
+
+### AFTER FIX 4.5 6th agent into full DRAFT roster
+HTTP/1.1 409 Conflict
+date: Tue, 24 Nov 2026 13:21:25 GMT
+content-type: application/json
+content-length: 65
+
+{"code":"ROSTER_FULL","message":"Roster cannot exceed 5 members"}
+### AFTER FIX 4.7 lock again
+HTTP/1.1 204 No Content
+date: Tue, 24 Nov 2026 13:21:25 GMT
+
+
+### 5.x history before submit (port 8081)
+HTTP/1.1 200 OK
+date: Tue, 24 Nov 2026 13:21:26 GMT
+content-type: application/json
+content-length: 2
+
+[]

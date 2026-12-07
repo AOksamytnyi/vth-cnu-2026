@@ -1,0 +1,6 @@
+HTTP/1.1 200 OK
+date: Tue, 24 Nov 2026 13:13:36 GMT
+content-type: application/json
+content-length: 712
+
+{"id":"r-101","captainId":"p-001","mapName":"Ascent","status":"DRAFT","members":[{"slot":1,"playerId":"p-001","playerTag":"ProGamer#EUW","agentKey":"jett","roleType":"CAPTAIN"},{"slot":2,"playerId":"p-002","playerTag":"Tactician#UA","agentKey":"omen","roleType":"PLAYER"}],"_links":{"remove_agent_jett":{"href":"/api/v1/rosters/r-101/agents/jett","method":"DELETE"},"add_agent":{"href":"/api/v1/rosters/r-101/agents","method":"POST"},"transfer_captain":{"href":"/api/v1/rosters/r-101/captain","method":"PUT"},"self":{"href":"/api/v1/rosters/r-101","method":"GET"},"lock_in":{"href":"/api/v1/rosters/r-101/lock","method":"POST"},"remove_agent_omen":{"href":"/api/v1/rosters/r-101/agents/omen","method":"DELETE"}}}

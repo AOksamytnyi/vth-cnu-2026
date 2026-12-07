@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MatchSubmitted sequence</title>
+<style>body{background:#fff;margin:16px;font-family:sans-serif}</style></head><body>
+<pre class="mermaid">sequenceDiagram
+    autonumber
+    actor Captain as Капітан (браузер)
+    participant SPA as Web SPA (Vite, :3000)
+    participant MC as Match Analytics<br/>MatchController (:8081)
+    participant MAS as MatchApplicationService
+    participant Roster as Roster Service (:8080)
+    participant Rank as Rank Calculator (:8082)
+    participant DB as analytics_db<br/>(JdbiMatchRepository)
+
+    Captain->>SPA: Submit Game Result
+    Note over SPA: URL береться з HAL _links.submit_match<br/>(є лише коли ростер LOCKED)
+    SPA->>+MC: POST /api/v1/matches/submit<br/>Authorization: Bearer … + MatchSubmissionRequest
+    alt немає Bearer-токена
+        MC-->>SPA: 401 Unauthorized
+    end
+    MC->>MC: DTO → Match.create(...) + PlayerPerformance
+    alt невалідна статистика
+        MC-->>SPA: 400 Bad Request (INVALID_*)
+    end
+    MC->>+MAS: submitMatch(match, token)
+
+    MAS->>+Roster: GET /api/v1/rosters/{rosterId}
+    Roster-->>-MAS: 200 OK {status, _links}
+    Note over MAS: verifyRosterLocked(): ARCHIVED → 409,<br/>не LOCKED → 400
+
+    MAS->>+Rank: POST /internal/v1/calculate-rating<br/>{isWin, roundMargin, K/D/A, ACS, isAfk}
+    Rank-->>-MAS: 200 OK {deltaRR, tierStatus}
+    Note over MAS: match.applyRating(deltaRR, tierStatus)
+
+    MAS->>+Roster: POST /api/v1/rosters/{rosterId}/archive
+    Note over Roster: Roster.archive(): LOCKED → ARCHIVED
+    Roster-->>-MAS: 204 No Content
+    alt архівація повернула 409 (гонка)
+        MAS-->>MC: DomainException(MATCH_ALREADY_SUBMITTED)
+        MC-->>SPA: 409 Conflict
+    end
+
+    MAS->>+DB: MatchRepository.save(match)<br/>INSERT matches + match_players (1 транзакція)
+    DB-->>-MAS: OK
+    alt збій збереження — компенсація (Saga)
+        MAS->>Roster: POST /api/v1/rosters/{rosterId}/unarchive
+        MC-->>SPA: 500 Internal Server Error
+    end
+
+    MAS-->>-MC: Match
+    MC-->>-SPA: 200 OK {matchId, deltaRR, tierStatus}
+    SPA->>Roster: GET /api/v1/rosters/{rosterId} (оновити UI)
+    Roster-->>SPA: status ARCHIVED, _links: self (+ unarchive для капітана)
+    SPA-->>Captain: «+20 RR», фаза ARCHIVED
+</pre>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:"default"});</script></body></html>

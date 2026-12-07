@@ -1,0 +1,24 @@
+### 4.4 unlock (captain) -> DRAFT
+HTTP/1.1 204 No Content
+date: Tue, 24 Nov 2026 13:14:52 GMT
+
+
+### 4.5 POST 6th agent into full DRAFT roster (slot 5 / p-005)
+HTTP/1.1 400 Bad Request
+date: Tue, 24 Nov 2026 13:14:52 GMT
+content-type: application/json
+content-length: 65
+
+{"code":"ROSTER_FULL","message":"Roster cannot exceed 5 members"}
+### 4.6 POST 6th agent with slot 6 (DTO validation)
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+date: Tue, 24 Nov 2026 13:14:52 GMT
+content-length: 181
+
+{"_links":{"self":[{"href":"/api/v1/rosters/r-101/agents","templated":false}]},"_embedded":{"errors":[{"message":"req.slot: slot must be between 1 and 5"}]},"message":"Bad Request"}
+### 4.7 lock again
+HTTP/1.1 204 No Content
+date: Tue, 24 Nov 2026 13:14:52 GMT
+
+

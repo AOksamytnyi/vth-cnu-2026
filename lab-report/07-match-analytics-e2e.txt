@@ -1,0 +1,41 @@
+### submit with DRAFT roster -> 400
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+content-length: 206
+
+{"_links":{"self":[{"href":"/api/v1/matches/submit","templated":false}]},"_embedded":{"errors":[{"message":"Roster must be LOCKED before match submission (current status: DRAFT)"}]},"message":"Bad Request"}
+
+### POST /api/v1/rosters/r-101/lock
+HTTP 204
+### roster r-101 before submit
+status: LOCKED | _links: ['submit_match', 'unlock', 'self']
+### POST /api/v1/matches/submit
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 89
+
+{"matchId":"bf0a2cdc-0519-464b-990a-6f690d00edaf","deltaRR":20,"tierStatus":"MAINTAINED"}
+
+### roster r-101 after submit
+status: ARCHIVED | _links: ['self', 'unarchive']
+### GET /api/v1/matches/history/p-001
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 249
+
+[{"matchId":"bf0a2cdc-0519-464b-990a-6f690d00edaf","mapName":"Ascent","result":"WIN","deltaRR":20,"tierStatus":"MAINTAINED"},{"matchId":"703512e7-0833-4d21-8c46-3ecab2e61ad1","mapName":"Ascent","result":"WIN","deltaRR":20,"tierStatus":"MAINTAINED"}]
+
+### resubmit same roster -> 409
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+content-length: 174
+
+{"_links":{"self":[{"href":"/api/v1/matches/submit","templated":false}]},"_embedded":{"errors":[{"message":"Match already submitted for roster r-101"}]},"message":"Conflict"}
+
+### no token -> 401
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+content-length: 169
+
+{"_links":{"self":[{"href":"/api/v1/matches/submit","templated":false}]},"_embedded":{"errors":[{"message":"Missing or invalid Bearer token"}]},"message":"Unauthorized"}
+
