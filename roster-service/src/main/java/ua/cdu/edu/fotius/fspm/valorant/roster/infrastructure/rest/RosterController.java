@@ -249,7 +249,9 @@ public class RosterController {
         } else if (ex.getCode().startsWith("SLOT_OCCUPIED")) {
             status = HttpStatus.CONFLICT;
             log.warn("Domain error (conflict): {} - {}", ex.getCode(), ex.getMessage());
-        } else if (ex.getCode().startsWith("ROSTER_ALREADY_ARCHIVED")) {
+        } else if (ex.getCode().startsWith("ROSTER_ALREADY_ARCHIVED")
+                || ex.getCode().equals("ROSTER_NOT_IN_DRAFT")
+                || ex.getCode().equals("ROSTER_FULL")) {
             status = HttpStatus.CONFLICT;
             log.warn("Domain error (conflict): {} - {}", ex.getCode(), ex.getMessage());
         } else {
